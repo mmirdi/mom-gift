@@ -1,0 +1,941 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Мама, с любовью</title>
+
+<style>
+:root {
+  --cream: #f7f2ec;
+  --pink: #e9dad5;
+  --rose: #b98e87;
+  --brown: #75665e;
+  --dark: #302b29;
+  --white: #fffdf9;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  color: var(--dark);
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+button { font: inherit; cursor: pointer; }
+
+.serif {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+}
+
+.eyebrow {
+  color: var(--rose);
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.container {
+  width: min(100% - 40px, 1000px);
+  margin: auto;
+}
+
+section { padding: 100px 0; }
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.section-heading h2 {
+  font-size: clamp(34px, 5vw, 49px);
+  margin-top: 17px;
+}
+
+.section-heading p {
+  color: var(--brown);
+  font-size: 13px;
+  line-height: 1.8;
+  margin-top: 15px;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  text-align: center;
+  padding: 60px 20px;
+  background: radial-gradient(ellipse at 50% 50%,
+    #eadbd5 0%, var(--cream) 68%);
+}
+
+.hero-content {
+  max-width: 650px;
+  animation: appear 1.5s ease both;
+}
+
+.hero-flower {
+  color: var(--rose);
+  font-size: 27px;
+  margin-bottom: 35px;
+}
+
+.hero h1 {
+  font-size: clamp(54px, 10vw, 90px);
+  line-height: .98;
+  letter-spacing: -3px;
+  margin: 25px 0;
+}
+
+.hero-subtitle {
+  color: var(--brown);
+  font-size: 13px;
+  line-height: 2;
+  max-width: 340px;
+  margin: 0 auto 35px;
+}
+
+.hero-button {
+  display: inline-block;
+  border: 0;
+  background: var(--dark);
+  color: white;
+  padding: 17px 30px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: .3s;
+}
+
+.hero-button:hover {
+  background: var(--rose);
+  transform: translateY(-3px);
+}
+
+.hero-bottom {
+  position: absolute;
+  bottom: 30px;
+  left: 0;
+  right: 0;
+  color: var(--brown);
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+.star {
+  position: absolute;
+  color: #d7bdb4;
+  font-size: 20px;
+  animation: float 4s ease-in-out infinite;
+}
+
+.star-one { top: 20%; left: 15%; }
+.star-two {
+  bottom: 23%;
+  right: 14%;
+  animation-delay: 1.5s;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* GALLERY */
+
+.gallery { background: #f1e8e2; }
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.photo-card {
+  background: var(--white);
+  padding: 10px 10px 18px;
+  box-shadow: 0 8px 30px #5542380a;
+  transition: transform .4s, box-shadow .4s;
+}
+
+.photo-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px #55423818;
+}
+
+.photo-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  cursor: pointer;
+}
+
+.photo-card:nth-child(2) { margin-top: 45px; }
+.photo-card:nth-child(3) { margin-top: -35px; }
+
+.photo-caption {
+  text-align: center;
+  color: var(--brown);
+  font-family: Georgia, serif;
+  font-size: 16px;
+  padding-top: 16px;
+}
+
+.gallery-note {
+  text-align: center;
+  margin-top: 45px;
+  color: var(--brown);
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 19px;
+}
+
+/* LETTER */
+
+.letter-section { padding: 110px 20px; }
+
+.letter {
+  max-width: 700px;
+  margin: auto;
+  padding: clamp(30px, 7vw, 75px);
+  background: var(--white);
+  box-shadow: 0 15px 60px #5542380b;
+  position: relative;
+}
+
+.letter::before,
+.letter::after {
+  content: "✧";
+  position: absolute;
+  color: var(--pink);
+  font-size: 24px;
+}
+
+.letter::before { top: 22px; left: 25px; }
+.letter::after { bottom: 22px; right: 25px; }
+
+.letter h2 {
+  text-align: center;
+  font-size: 42px;
+  margin: 25px 0 35px;
+}
+
+.letter-text {
+  font-family: Georgia, serif;
+  color: #5f514b;
+  font-size: 17px;
+  line-height: 2;
+  white-space: pre-line;
+}
+
+.letter-sign {
+  text-align: right;
+  color: var(--rose);
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 21px;
+  margin-top: 35px;
+}
+
+/* MUSIC */
+
+.music-section { background: #eee4dd; }
+
+.vinyl-player {
+  max-width: 900px;
+  margin: auto;
+  padding: 45px;
+  background: #f7f2ec;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 35px;
+  box-shadow: 0 15px 50px #5542380c;
+}
+
+.vinyl-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 340px;
+}
+
+.vinyl {
+  width: min(290px, 75vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  position: relative;
+  display: grid;
+  place-items: center;
+  background:
+    repeating-radial-gradient(
+      circle,
+      #302b29 0px,
+      #302b29 2px,
+      #45403d 3px,
+      #302b29 5px
+    );
+  border: 7px solid #262321;
+  box-shadow:
+    0 16px 35px #302b2940,
+    inset 0 0 15px #000;
+}
+
+.vinyl::before {
+  content: "";
+  position: absolute;
+  inset: 18%;
+  border: 1px solid #ffffff17;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 5px #ffffff08,
+    0 0 0 10px #ffffff05;
+}
+
+.vinyl.playing {
+  animation: vinylSpin 4s linear infinite;
+}
+
+@keyframes vinylSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* SEPARATE PHOTO IN VINYL CENTER */
+
+.vinyl-label {
+  width: 83px;
+  height: 83px;
+  border-radius: 50%;
+  background: var(--rose);
+  border: 3px solid #f4e4dc;
+  overflow: hidden;
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 0 0 4px #302b29;
+}
+
+.vinyl-label img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.vinyl-hole {
+  position: absolute;
+  z-index: 3;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #302b29;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border: 1px solid #eee4dd;
+}
+
+.vinyl-arm {
+  position: absolute;
+  width: 105px;
+  height: 5px;
+  background: linear-gradient(90deg, #b7a49a, #65534b);
+  top: 10px;
+  right: 0;
+  transform: rotate(42deg);
+  transform-origin: right center;
+  border-radius: 10px;
+}
+
+.player-details { min-width: 0; }
+
+.player-details h3 {
+  font-size: 36px;
+  margin: 15px 0 8px;
+}
+
+.player-details > p {
+  color: var(--brown);
+  font-size: 13px;
+  margin-bottom: 30px;
+}
+
+.track-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.track {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 15px 12px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--dark);
+  text-align: left;
+  transition: .3s;
+}
+
+.track:hover,
+.track.active {
+  background: #eee4dd;
+  border-color: #d9c5ba;
+}
+
+.track-number {
+  color: var(--rose);
+  font-family: Georgia, serif;
+  font-size: 19px;
+}
+
+.track-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+}
+
+.track-info strong {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.track-info small {
+  font-size: 10px;
+  color: var(--brown);
+}
+
+.track-icon { font-size: 13px; }
+
+.main-play {
+  width: 54px;
+  height: 54px;
+  margin-top: 25px;
+  background: var(--dark);
+  color: white;
+  border: 0;
+  border-radius: 50%;
+  font-size: 18px;
+  transition: .3s;
+}
+
+.main-play:hover {
+  background: var(--rose);
+  transform: scale(1.08);
+}
+
+.player-caption {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--brown);
+  margin-top: 20px;
+}
+
+/* PHOTO LIGHTBOX */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: #211b1aee;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  z-index: 100;
+}
+
+.lightbox.open {
+  display: flex;
+  animation: appear .3s ease;
+}
+
+.lightbox img {
+  max-width: 90%;
+  max-height: 85vh;
+  object-fit: contain;
+  box-shadow: 0 15px 60px #0008;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  background: none;
+  border: 0;
+  color: white;
+  font-size: 35px;
+}
+
+/* FOOTER */
+
+footer {
+  text-align: center;
+  padding: 55px 20px;
+  color: var(--brown);
+  background: var(--cream);
+}
+
+footer .heart {
+  color: var(--rose);
+  font-size: 25px;
+  margin-bottom: 12px;
+}
+
+footer p {
+  font-family: Georgia, serif;
+  font-size: 17px;
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+  section { padding: 75px 0; }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    max-width: 430px;
+    margin: auto;
+    gap: 25px;
+  }
+
+  .photo-card:nth-child(2),
+  .photo-card:nth-child(3) { margin-top: 0; }
+
+  .vinyl-player {
+    grid-template-columns: 1fr;
+    padding: 25px 18px;
+    gap: 10px;
+  }
+
+  .vinyl-stage { min-height: 300px; }
+  .vinyl { width: 250px; }
+  .vinyl-arm { right: 7%; }
+
+  .player-details { text-align: center; }
+  .track { text-align: left; }
+
+  .letter h2 { font-size: 35px; }
+  .letter-text { font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+
+<header class="hero">
+
+  <span class="star star-one">✧</span>
+  <span class="star star-two">✧</span>
+
+  <div class="hero-content">
+
+    <div class="hero-flower">✿</div>
+    <div class="eyebrow">A little gift from my heart</div>
+
+    <h1 class="serif">
+      Мама,<br>
+      с любовью.
+    </h1>
+
+    <p class="hero-subtitle">
+      Для самого родного человека.
+      Немного воспоминаний, музыки
+      и слов, которые хочется сказать.
+    </p>
+
+    <button class="hero-button"
+      onclick="document.getElementById('memories').scrollIntoView({behavior:'smooth'})">
+      Открыть мой подарок
+    </button>
+
+  </div>
+
+  <div class="hero-bottom">
+    MADE WITH LOVE · ALWAYS YOURS
+  </div>
+
+</header>
+
+
+<!-- GALLERY -->
+
+<section class="gallery" id="memories">
+
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="eyebrow">Our little universe</div>
+
+      <h2 class="serif">Моменты, которые остаются</h2>
+
+      <p>
+        Сколько бы времени ни прошло,
+        самые дорогие воспоминания всегда с нами.
+      </p>
+    </div>
+
+    <div class="gallery-grid">
+
+      <div class="photo-card">
+        <img src="photos/photo-1.jpg"
+          alt="Мы вместе"
+          onclick="openPhoto(this.src)">
+        <div class="photo-caption">Мои любимые моменты</div>
+      </div>
+
+      <div class="photo-card">
+        <img src="photos/photo-2.jpg"
+          alt="Наша семья"
+          onclick="openPhoto(this.src)">
+        <div class="photo-caption">Место, где всегда тепло</div>
+      </div>
+
+      <div class="photo-card">
+        <img src="photos/photo-3.jpg"
+          alt="Наш вечер"
+          onclick="openPhoto(this.src)">
+        <div class="photo-caption">Ещё одно воспоминание</div>
+      </div>
+
+      <div class="photo-card">
+        <img src="photos/photo-4.jpg"
+          alt="Мама и папа"
+          onclick="openPhoto(this.src)">
+        <div class="photo-caption">История нашей семьи</div>
+      </div>
+
+    </div>
+
+    <p class="gallery-note">
+      «Самое ценное в жизни — люди, которых мы любим».
+    </p>
+
+  </div>
+
+</section>
+
+
+<!-- LETTER -->
+
+<section class="letter-section">
+
+  <div class="letter">
+
+    <div class="eyebrow" style="text-align:center">
+      From me to you
+    </div>
+
+    <h2 class="serif">Мамочка,</h2>
+
+    <div class="letter-text">
+Я хочу, чтобы ты всегда знала, насколько ты для меня важна.
+
+Спасибо тебе за твою любовь, заботу, терпение и за всё, что ты для меня делаешь.
+
+За моменты, когда ты рядом, за поддержку, за советы и даже за те маленькие вещи, которые иногда кажутся обычными, но на самом деле значат очень много.
+
+Я очень хочу, чтобы ты чаще улыбалась, радовалась жизни, исполняла свои желания и никогда не забывала, какая ты прекрасная.
+
+Пусть впереди будет как можно больше счастливых дней, красивых моментов, путешествий, любви и поводов для улыбки.
+
+Я тебя очень люблю. И как бы ни менялась жизнь, ты всегда будешь моим самым родным человеком.
+    </div>
+
+    <div class="letter-sign">Твоя дочь ♡</div>
+
+  </div>
+
+</section>
+
+
+<!-- MUSIC / VINYL -->
+
+<section class="music-section" id="music">
+
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="eyebrow">A melody for you</div>
+
+      <h2 class="serif">Наша музыка</h2>
+
+      <p>Две мелодии, которые хочется сохранить.</p>
+    </div>
+
+    <div class="vinyl-player">
+
+      <div class="vinyl-stage">
+
+        <div class="vinyl" id="album">
+
+          <div class="vinyl-label">
+            <img
+              src="photos/vinyl-cover.jpg"
+              alt="Наша фотография"
+              onerror="this.style.display='none'">
+          </div>
+
+          <div class="vinyl-hole"></div>
+
+        </div>
+
+        <div class="vinyl-arm"></div>
+
+      </div>
+
+
+      <div class="player-details">
+
+        <div class="eyebrow">Now playing</div>
+
+        <h3 class="serif" id="songTitle">Красота</h3>
+
+        <p id="songArtist">Мария Чайковская</p>
+
+        <div class="track-list">
+
+          <button class="track active"
+            onclick="playTrack(0)"
+            id="track0">
+
+            <span class="track-number">01</span>
+
+            <span class="track-info">
+              <strong>Красота</strong>
+              <small>Мария Чайковская</small>
+            </span>
+
+            <span class="track-icon">▶</span>
+
+          </button>
+
+          <button class="track"
+            onclick="playTrack(1)"
+            id="track1">
+
+            <span class="track-number">02</span>
+
+            <span class="track-info">
+              <strong>Love Me Harder</strong>
+              <small>Ariana Grande & The Weeknd</small>
+            </span>
+
+            <span class="track-icon">▶</span>
+
+          </button>
+
+        </div>
+
+        <button class="main-play"
+          id="playButton"
+          onclick="toggleMusic()"
+          aria-label="Воспроизвести или остановить музыку">
+          ▶
+        </button>
+
+        <div class="player-caption">
+          A LITTLE MUSIC FOR YOU ♡
+        </div>
+
+      </div>
+
+    </div>
+
+    <audio id="audio" preload="none"></audio>
+
+  </div>
+
+</section>
+
+
+<!-- LIGHTBOX -->
+
+<div class="lightbox" id="lightbox"
+  onclick="closePhoto()">
+
+  <button class="lightbox-close"
+    aria-label="Закрыть"
+    onclick="closePhoto()">×</button>
+
+  <img id="lightboxImage" src="" alt="Увеличенная фотография">
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+  <div class="heart">♡</div>
+
+  <p>С любовью, для самой лучшей мамы.</p>
+
+  <div class="eyebrow" style="margin-top:15px">
+    Always and forever
+  </div>
+
+</footer>
+
+
+<script>
+
+/* PHOTO GALLERY */
+
+function openPhoto(src) {
+  document.getElementById("lightboxImage").src = src;
+  document.getElementById("lightbox").classList.add("open");
+}
+
+function closePhoto() {
+  document.getElementById("lightbox").classList.remove("open");
+}
+
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") closePhoto();
+});
+
+
+/* MUSIC PLAYER */
+
+const audio = document.getElementById("audio");
+const album = document.getElementById("album");
+const playButton = document.getElementById("playButton");
+const songTitle = document.getElementById("songTitle");
+const songArtist = document.getElementById("songArtist");
+
+const tracks = [
+  {
+    title: "Красота",
+    artist: "Мария Чайковская",
+    src: "music/song.mp3"
+  },
+  {
+    title: "Вторая песня",
+    artist: "Особенная мелодия",
+    src: "music/song2.mp3"
+  }
+];
+
+let currentTrack = 0;
+
+
+function updatePlayer() {
+
+  songTitle.textContent = tracks[currentTrack].title;
+  songArtist.textContent = tracks[currentTrack].artist;
+
+  document.querySelectorAll(".track").forEach((track, index) => {
+
+    track.classList.toggle(
+      "active",
+      index === currentTrack
+    );
+
+    track.querySelector(".track-icon").textContent =
+      index === currentTrack && !audio.paused ? "Ⅱ" : "▶";
+
+  });
+
+  playButton.textContent = audio.paused ? "▶" : "Ⅱ";
+
+  album.classList.toggle("playing", !audio.paused);
+}
+
+
+function playTrack(index) {
+
+  currentTrack = index;
+
+  audio.src = tracks[currentTrack].src;
+  audio.load();
+
+  audio.play().then(() => {
+    updatePlayer();
+  }).catch(() => {
+    updatePlayer();
+    alert("Не удалось воспроизвести песню. Проверьте файл в папке music.");
+  });
+
+}
+
+
+function toggleMusic() {
+
+  if (audio.paused) {
+
+    if (!audio.src) {
+      audio.src = tracks[currentTrack].src;
+    }
+
+    audio.play().then(updatePlayer).catch(() => {
+      alert("Не удалось воспроизвести музыку.");
+    });
+
+  } else {
+
+    audio.pause();
+    updatePlayer();
+
+  }
+
+}
+
+
+audio.addEventListener("play", updatePlayer);
+audio.addEventListener("pause", updatePlayer);
+
+audio.addEventListener("ended", () => {
+
+  if (currentTrack === 0) {
+    playTrack(1);
+  } else {
+    updatePlayer();
+  }
+
+});
+
+
+/* INITIAL STATE */
+
+audio.src = tracks[0].src;
+updatePlayer();
+
+</script>
+
+</body>
+</html>
+
